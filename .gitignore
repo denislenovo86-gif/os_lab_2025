@@ -1,0 +1,13 @@
+# объектные файлы
+*.o
+# статические библиотеки
+*.a
+# динамические библиотеки
+*.so
+*.dylib
+# собранные программы лабы 2
+lab2/src/swap/swap_app
+lab2/src/revert_string/revert_app
+lab2/src/revert_string/app_static
+lab2/src/revert_string/app_dynamic
+lab2/src/tests/tests_app
