@@ -11,3 +11,8 @@ lab2/src/revert_string/revert_app
 lab2/src/revert_string/app_static
 lab2/src/revert_string/app_dynamic
 lab2/src/tests/tests_app
+# собранные программы лабы 3
+lab3/src/sequential_min_max
+lab3/src/parallel_min_max
+lab3/src/exec_min_max
+lab3/src/min_max_*.txt
