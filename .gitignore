@@ -16,3 +16,10 @@ lab3/src/sequential_min_max
 lab3/src/parallel_min_max
 lab3/src/exec_min_max
 lab3/src/min_max_*.txt
+# собранные программы лабы 4
+lab4/src/parallel_min_max
+lab4/src/process_memory
+lab4/src/zombie
+lab4/src/parallel_sum
+lab4/src/psum
+lab4/src/min_max_*.txt
