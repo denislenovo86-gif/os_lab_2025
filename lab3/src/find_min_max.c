@@ -7,6 +7,7 @@ struct MinMax GetMinMax(int *array, unsigned int begin, unsigned int end) {
   min_max.min = INT_MAX;
   min_max.max = INT_MIN;
 
+  // проходим по заданному промежутку [begin, end) и ищем минимум и максимум
   for (unsigned int i = begin; i < end; i++) {
     if (array[i] < min_max.min) {
       min_max.min = array[i];

@@ -16,9 +16,11 @@
 #include "find_min_max.h"
 #include "utils.h"
 
+// массив pid дочерних процессов, чтобы можно было убить их по таймауту
 static pid_t *child_pids = NULL;
 static int global_pnum = 0;
 
+// обработчик сигнала SIGALRM: отправляет SIGKILL всем дочерним процессам
 void KillChildren(int signum) {
   (void)signum;
   printf("Timeout expired! Sending SIGKILL to child processes...\n");
@@ -80,6 +82,7 @@ int main(int argc, char **argv) {
             with_files = true;
             break;
           case 4:
+            // считываем необязательный параметр --timeout
             timeout = atoi(optarg);
             if (timeout <= 0) {
               printf("timeout is a positive number\n");
@@ -135,6 +138,7 @@ int main(int argc, char **argv) {
   struct timeval start_time;
   gettimeofday(&start_time, NULL);
 
+  // если задан таймаут, ставим обработчик на SIGALRM и запускаем таймер alarm
   if (timeout > 0) {
     signal(SIGALRM, KillChildren);
     alarm(timeout);
@@ -174,6 +178,7 @@ int main(int argc, char **argv) {
         free(child_pids);
         return 0;
       } else {
+        // сохраняем pid дочернего процесса в родителе
         child_pids[i] = child_pid;
         if (!with_files) {
           close(pipes[i][1]);
@@ -186,6 +191,7 @@ int main(int argc, char **argv) {
     }
   }
 
+  // неблокирующее ожидание дочерних процессов через WNOHANG
   while (active_child_processes > 0) {
     int status = 0;
     pid_t finished_pid = waitpid(-1, &status, WNOHANG);
@@ -204,6 +210,7 @@ int main(int argc, char **argv) {
     }
   }
 
+  // отключаем таймер, если все процессы уже завершились
   if (timeout > 0) {
     alarm(0);
   }

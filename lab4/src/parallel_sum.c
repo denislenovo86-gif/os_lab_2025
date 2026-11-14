@@ -19,6 +19,7 @@ int main(int argc, char **argv) {
   uint32_t array_size = 0;
   uint32_t seed = 0;
 
+  // парсим аргументы командной строки --threads_num, --seed, --array_size
   while (true) {
     static struct option options[] = {
         {"threads_num", required_argument, 0, 0},
@@ -62,6 +63,8 @@ int main(int argc, char **argv) {
 
   pthread_t threads[threads_num];
   int *array = malloc(sizeof(int) * array_size);
+
+  // генерируем массив до начала замера времени
   GenerateArray(array, array_size, seed);
 
   struct timeval start_time;
@@ -70,6 +73,7 @@ int main(int argc, char **argv) {
   struct SumArgs args[threads_num];
   int step = array_size / threads_num;
 
+  // делим массив между потоками и запускаем pthread_create
   for (uint32_t i = 0; i < threads_num; i++) {
     args[i].array = array;
     args[i].begin = i * step;
@@ -82,6 +86,7 @@ int main(int argc, char **argv) {
     }
   }
 
+  // собираем частичные суммы со всех потоков
   int total_sum = 0;
   for (uint32_t i = 0; i < threads_num; i++) {
     void *thread_result = NULL;
