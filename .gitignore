@@ -23,3 +23,16 @@ lab4/src/zombie
 lab4/src/parallel_sum
 lab4/src/psum
 lab4/src/min_max_*.txt
+# собранные программы лабы 5
+lab5/src/mutex
+lab5/src/mutex_nolock
+lab5/src/factorial
+lab5/src/deadlock
+# собранные программы лабы 6
+lab6/src/client
+lab6/src/server
+# собранные программы лабы 7
+lab7/src/tcpclient
+lab7/src/tcpserver
+lab7/src/udpclient
+lab7/src/udpserver
